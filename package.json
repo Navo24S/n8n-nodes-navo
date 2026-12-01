@@ -27,6 +27,7 @@
 		"lint:fix": "n8n-node lint --fix",
 		"typecheck": "tsc --noEmit",
 		"test": "bun test test",
+		"test:live": "bun test ./test/live.smoke.mts",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},

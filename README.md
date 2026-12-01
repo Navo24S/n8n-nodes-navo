@@ -50,6 +50,13 @@ Built and tested with n8n 2.x (`n8n-workflow` 3.x, `@n8n/node-cli` 1.4).
 - [Navo24 webhooks](https://navo24.com/developers/guides/webhooks/)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 
+## Example workflows
+
+Import a file from [`examples/`](examples/) with **Workflow → Import from File**, then pick your Navo24 credential in each Navo24 node:
+
+- `track-and-check.json`: track a container, read it back, and see the error item for an unknown number.
+- `eta-changed-alert.json`: on an ETA change, read the container and build an alert text for Slack, Teams or email.
+
 ## Development
 
 ```bash
@@ -57,5 +64,6 @@ npm install
 npm run lint
 npm run build
 npm test        # needs Bun
+NAVO_API_KEY=tmcp_... NAVO_TRACKING_URL=https://<tracking-api-host>/v1 npm run test:live   # live check; skipped unless both variables are set
 npm run dev     # starts n8n on http://localhost:5678 with these nodes
 ```

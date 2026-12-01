@@ -124,7 +124,7 @@ describe('Navo24 Trigger: subscription', () => {
 });
 
 describe('Navo24 Trigger: deliveries', () => {
-	const event = { id: 'evt_1', type: 'shipment_updated', data: { container_number: 'MSCU1234567' } };
+	const event = { id: 'evt_1', type: 'shipment_updated', data: { identifier: 'MSCU1234567' } };
 
 	test('a correctly signed delivery starts the workflow with the event', async () => {
 		const result = await delivery(event).run();
