@@ -1,20 +1,20 @@
 // Live check against a real Navo24 API. Runs only on demand:
-//   NAVO_API_KEY=tmcp_... NAVO_TRACKING_URL=https://<tracking-api-host>/v1 npm run test:live
-// Skipped unless both are set. Never point it at production without the owner's go-ahead.
+//   NAVO_API_KEY=tmcp_... NAVO_TRACKING_URL=https://<tracking-api-host>/v1 NAVO_TEST_CONTAINER=<container-number> npm run test:live
+// Skipped unless all three are set. Never point it at production without the owner's go-ahead.
 import { describe, expect, test } from 'bun:test';
 import type { IDataObject, IExecuteFunctions, IHookFunctions, IHttpRequestOptions } from 'n8n-workflow';
 import { Navo } from '../nodes/Navo/Navo.node';
 import { NavoTrigger } from '../nodes/NavoTrigger/NavoTrigger.node';
 
 const KEY = process.env.NAVO_API_KEY ?? '';
-const CONTAINER = process.env.NAVO_TEST_CONTAINER ?? 'MSCU8142203';
+const CONTAINER = process.env.NAVO_TEST_CONTAINER ?? '';
 const credentials = {
 	apiKey: KEY,
 	trackingUrl: process.env.NAVO_TRACKING_URL ?? '',
 	ratesUrl: process.env.NAVO_RATES_URL ?? '',
 	schedulesUrl: process.env.NAVO_SCHEDULES_URL ?? '',
 };
-const SKIP_LIVE = !KEY || !credentials.trackingUrl;
+const SKIP_LIVE = !KEY || !credentials.trackingUrl || !CONTAINER;
 
 async function realRequest(apiKey: string, options: IHttpRequestOptions) {
 	const url = new URL(options.url);
