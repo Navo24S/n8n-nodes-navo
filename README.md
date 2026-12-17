@@ -64,6 +64,6 @@ npm install
 npm run lint
 npm run build
 npm test        # needs Bun
-NAVO_API_KEY=tmcp_... NAVO_TRACKING_URL=https://<tracking-api-host>/v1 npm run test:live   # live check; skipped unless both variables are set
+NAVO_API_KEY=tmcp_... NAVO_TRACKING_URL=https://<tracking-api-host>/v1 NAVO_TEST_CONTAINER=<container-number> npm run test:live   # live check; skipped unless all three variables are set
 npm run dev     # starts n8n on http://localhost:5678 with these nodes
 ```

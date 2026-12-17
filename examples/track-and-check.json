@@ -24,7 +24,7 @@
 			"parameters": {
 				"resource": "container",
 				"operation": "track",
-				"identifier": "MSCU8142203",
+				"identifier": "MSCU1234567",
 				"identifierType": "container_id",
 				"additionalFields": {}
 			},
@@ -47,7 +47,7 @@
 			"parameters": {
 				"resource": "container",
 				"operation": "get",
-				"identifier": "MSCU8142203"
+				"identifier": "MSCU1234567"
 			},
 			"credentials": {
 				"navoApi": {
