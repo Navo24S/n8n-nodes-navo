@@ -1,0 +1,114 @@
+{
+	"name": "Navo24: track and check a container",
+	"nodes": [
+		{
+			"id": "a1",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			],
+			"parameters": {}
+		},
+		{
+			"id": "a2",
+			"name": "Track container",
+			"type": "n8n-nodes-navo.navo",
+			"typeVersion": 1,
+			"position": [
+				240,
+				0
+			],
+			"parameters": {
+				"resource": "container",
+				"operation": "track",
+				"identifier": "MSCU1234567",
+				"identifierType": "container_id",
+				"additionalFields": {}
+			},
+			"credentials": {
+				"navoApi": {
+					"id": "",
+					"name": "Navo24 API account"
+				}
+			}
+		},
+		{
+			"id": "a3",
+			"name": "Get container",
+			"type": "n8n-nodes-navo.navo",
+			"typeVersion": 1,
+			"position": [
+				480,
+				0
+			],
+			"parameters": {
+				"resource": "container",
+				"operation": "get",
+				"identifier": "MSCU1234567"
+			},
+			"credentials": {
+				"navoApi": {
+					"id": "",
+					"name": "Navo24 API account"
+				}
+			}
+		},
+		{
+			"id": "a4",
+			"name": "Unknown number (expect error item)",
+			"type": "n8n-nodes-navo.navo",
+			"typeVersion": 1,
+			"position": [
+				480,
+				200
+			],
+			"parameters": {
+				"resource": "container",
+				"operation": "get",
+				"identifier": "ZZZU0000000"
+			},
+			"credentials": {
+				"navoApi": {
+					"id": "",
+					"name": "Navo24 API account"
+				}
+			},
+			"onError": "continueRegularOutput"
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Track container",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Track container": {
+			"main": [
+				[
+					{
+						"node": "Get container",
+						"type": "main",
+						"index": 0
+					},
+					{
+						"node": "Unknown number (expect error item)",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

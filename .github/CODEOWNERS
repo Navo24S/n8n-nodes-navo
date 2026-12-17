@@ -1,0 +1,5 @@
+# Owner of this repository. Changes need the owner's review.
+* @vlqt
+
+# Robot settings (build, publishing, secret scan) always need the owner.
+/.github/ @vlqt

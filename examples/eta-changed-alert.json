@@ -1,0 +1,97 @@
+{
+	"name": "Navo24: ETA changed alert",
+	"nodes": [
+		{
+			"id": "b1",
+			"name": "On ETA change",
+			"type": "n8n-nodes-navo.navoTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			],
+			"parameters": {
+				"events": [
+					"eta_changed"
+				]
+			},
+			"credentials": {
+				"navoApi": {
+					"id": "",
+					"name": "Navo24 API account"
+				}
+			}
+		},
+		{
+			"id": "b2",
+			"name": "Get container",
+			"type": "n8n-nodes-navo.navo",
+			"typeVersion": 1,
+			"position": [
+				240,
+				0
+			],
+			"parameters": {
+				"resource": "container",
+				"operation": "get",
+				"identifier": "={{ $json.data.identifier }}"
+			},
+			"credentials": {
+				"navoApi": {
+					"id": "",
+					"name": "Navo24 API account"
+				}
+			}
+		},
+		{
+			"id": "b3",
+			"name": "Message text",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [
+				480,
+				0
+			],
+			"parameters": {
+				"assignments": {
+					"assignments": [
+						{
+							"id": "m1",
+							"name": "text",
+							"type": "string",
+							"value": "=ETA changed for {{ $('On ETA change').item.json.data.identifier }}: new ETA {{ $json.eta }}"
+						}
+					]
+				},
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"On ETA change": {
+			"main": [
+				[
+					{
+						"node": "Get container",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Get container": {
+			"main": [
+				[
+					{
+						"node": "Message text",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}
