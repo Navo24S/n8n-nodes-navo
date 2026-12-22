@@ -35,7 +35,7 @@ A Navo24 account has a limited number of active webhooks (three by default). Eac
 
 ## Credentials
 
-Create a **Navo24 API** credential and paste your API key. The key starts with `tmcp_`; mint one in the developer settings of your Navo24 account. Rate quotes need a plan that includes freight rates.
+Create a **Navo24 API** credential and paste your API key. The key starts with `tmcp_`. In your Navo24 account open **Settings → Access → API** and press **Request a key**: keys are issued by our team. When the key is ready, **Copy key** copies it; **Copy key**, **Rotate & copy** and **Revoke** are available to the account admin. Rate quotes need a plan that includes freight rates.
 
 The three URL fields point at the production API. Leave them as they are unless you test against another environment.
 
