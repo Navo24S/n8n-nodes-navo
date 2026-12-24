@@ -39,6 +39,14 @@ Create a **Navo24 API** credential and paste your API key. The key starts with `
 
 The three URL fields point at the production API. Leave them as they are unless you test against another environment.
 
+| Field | Default host | Used for |
+| --- | --- | --- |
+| Tracking API URL | `api.navo24.com` | Container tracking and webhooks |
+| Rates API URL | `api.navo24.com` | Freight rate quotes |
+| Schedules API URL | `api.schedulesmcp.com` | Sailing schedules |
+
+`api.schedulesmcp.com` belongs to Navo24. Sailing schedules run as a separate Navo24 service, SchedulesMCP, which keeps its own domain. The same Navo24 API key works on both hosts. See the [Navo24 API authentication guide](https://navo24.com/developers/guides/authentication/), which lists this host.
+
 ## Compatibility
 
 Built and tested with n8n 2.x (`n8n-workflow` 3.x, `@n8n/node-cli` 1.4).

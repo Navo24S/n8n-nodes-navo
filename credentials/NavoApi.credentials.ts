@@ -44,7 +44,8 @@ export class NavoApi implements ICredentialType {
 			name: 'schedulesUrl',
 			type: 'string',
 			default: 'https://api.schedulesmcp.com',
-			description: 'Change only to point at a test environment',
+			description:
+				'This host belongs to Navo24. Sailing schedules run as a separate Navo24 service, SchedulesMCP, on its own domain. Change only to point at a test environment.',
 		},
 	];
 
