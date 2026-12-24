@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- README and the Schedules API URL field explain that `api.schedulesmcp.com` belongs to Navo24 and why it is a separate host. No change to how the nodes work.
+
 ## 0.1.1
 
 - README: API keys are requested in Settings → Access → API and issued by our team. No change to the nodes.
