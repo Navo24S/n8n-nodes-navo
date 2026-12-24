@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-navo",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n nodes for Navo24: track ocean containers, search sailing schedules, get freight rates, and trigger workflows on shipment updates",
 	"license": "MIT",
 	"homepage": "https://navo24.com/developers/guides/connect-n8n/",
