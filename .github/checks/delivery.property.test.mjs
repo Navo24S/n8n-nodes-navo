@@ -8,13 +8,12 @@ import { forAll } from './property.mjs'
 const sign = (body, secret) => createHmac('sha256', secret).update(body).digest('hex')
 
 test('only the signature of this body with this secret is accepted, and rubbish never throws', () => {
-  // Headers here are plain ASCII. Other letters of the same length are an open defect.
   const make = (r) => {
     const body = r.text(30)
     const secret = r.pick(['', 'whsec_a', r.text(8)])
     const good = 'sha256=' + sign(body, secret)
     const header = r.pick([good, good.slice(0, -1), good + '0', 'sha256=' + sign(body + 'x', secret),
-      'sha256=' + sign(body, secret + 'x'), sign(body, secret), r.text(20), undefined, 7, [good]])
+      'sha256=' + sign(body, secret + 'x'), sign(body, secret), 'sha256=' + 'é'.repeat(64), r.text(20), undefined, 7, [good]])
     return { body, secret, header, good }
   }
   forAll(make, ({ body, secret, header, good }) => {

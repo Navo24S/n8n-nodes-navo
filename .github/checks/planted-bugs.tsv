@@ -19,4 +19,4 @@ trigger-4	nodes/NavoTrigger/NavoTrigger.node.ts	if (body.type === 'ping') return
 trigger-5	nodes/NavoTrigger/NavoTrigger.node.ts	return err.response?.status ?? err.statusCode ?? (err.httpCode ? Number(err.httpCode) : undefined);	return err.response?.status;	test/navo-trigger.node.test.mts
 signature-1	nodes/NavoTrigger/signature.ts	if (typeof header !== 'string' || !header.startsWith('sha256=') || !secret) return false;	if (typeof header !== 'string' || !header.startsWith('sha256=')) return false;	test/navo-trigger.node.test.mts
 signature-2	nodes/NavoTrigger/signature.ts	const received = header.slice('sha256='.length).toLowerCase();	const received = header.slice('sha256='.length);	test/navo-trigger.node.test.mts
-signature-3	nodes/NavoTrigger/signature.ts	return timingSafeEqual(Buffer.from(received), Buffer.from(expected));	return true;	test/navo-trigger.node.test.mts
+signature-3	nodes/NavoTrigger/signature.ts	return given.length === wanted.length && timingSafeEqual(given, wanted);	return given.length === wanted.length;	test/navo-trigger.node.test.mts
