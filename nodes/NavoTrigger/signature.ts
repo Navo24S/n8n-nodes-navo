@@ -6,6 +6,8 @@ export function isValidSignature(rawBody: Buffer | string, header: unknown, secr
 	if (typeof header !== 'string' || !header.startsWith('sha256=') || !secret) return false;
 	const expected = createHmac('sha256', secret).update(rawBody).digest('hex');
 	const received = header.slice('sha256='.length).toLowerCase();
-	if (received.length !== expected.length) return false;
-	return timingSafeEqual(Buffer.from(received), Buffer.from(expected));
+	// Compare bytes, not letters: 64 letters such as "é" are 128 bytes, and timingSafeEqual throws on that.
+	const given = Buffer.from(received);
+	const wanted = Buffer.from(expected);
+	return given.length === wanted.length && timingSafeEqual(given, wanted);
 }
