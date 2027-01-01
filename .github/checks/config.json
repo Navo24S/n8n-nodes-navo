@@ -1,0 +1,4 @@
+{
+  "base": "dev",
+  "setup": "npx --yes npm@11.17.0 ci --ignore-scripts --no-audit --no-fund"
+}
