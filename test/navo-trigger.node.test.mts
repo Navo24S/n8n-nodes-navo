@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { createHmac } from 'crypto';
 import type { IHookFunctions, IWebhookFunctions } from 'n8n-workflow';
 import { NavoTrigger } from '../nodes/NavoTrigger/NavoTrigger.node';
+import { isValidSignature } from '../nodes/NavoTrigger/signature';
 import { fakeContext, httpError, type FakeOptions } from './fakes.mts';
 
 const SECRET = 'whsec_test';
@@ -147,5 +148,36 @@ describe('Navo24 Trigger: deliveries', () => {
 	test('a test ping is acknowledged without starting the workflow', async () => {
 		const result = await delivery({ id: 'evt_2', type: 'ping', data: {} }).run();
 		expect(result).toEqual({ webhookResponse: 'ok' });
+	});
+});
+
+describe('Navo24 Trigger: edges', () => {
+	const event = { id: 'evt_3', type: 'shipment_updated', data: {} };
+
+	test('an inactive webhook counts as missing', async () => {
+		const { asHook } = hookContext({
+			staticData: { webhookId: 'wh_1' },
+			respond: () => ({ ok: true, data: { url: 'https://n8n.example.com/webhook/abc/webhook', active: false } }),
+		});
+		expect(await hooks.checkExists.call(asHook)).toBe(false);
+	});
+
+	test('an error that carries only an HTTP code is read as that status', async () => {
+		const { asHook } = hookContext({
+			staticData: { webhookId: 'wh_1', secret: SECRET },
+			respond: () => {
+				throw Object.assign(new Error('gone'), { httpCode: '404' });
+			},
+		});
+		expect(await hooks.delete.call(asHook)).toBe(true);
+	});
+
+	test('the signature may be written in upper case', () => {
+		const signature = 'sha256=' + sign('body').slice('sha256='.length).toUpperCase();
+		expect(isValidSignature('body', signature, SECRET)).toBe(true);
+	});
+
+	test('without a stored secret nothing is accepted, even a matching signature', async () => {
+		expect(isValidSignature(JSON.stringify(event), sign(JSON.stringify(event), ''), '')).toBe(false);
 	});
 });

@@ -121,3 +121,40 @@ describe('Navo24 node: schedule and rate', () => {
 		await expect(promise).rejects.toThrow('Origin is empty');
 	});
 });
+
+describe('Navo24 node: values that reach the API', () => {
+	test('rate quote sends weight, volume, day and rate mode each in its own field', async () => {
+		const { context } = await run({
+			params: {
+				resource: 'rate',
+				operation: 'getQuote',
+				origin: 'CNSHA',
+				destination: 'NLRTM',
+				transportMode: 'Air',
+				additionalFields: { weightKg: 500, volumeCbm: 3, shipmentDate: '2026-12-05T10:00:00.000Z', rateMode: 'live' },
+			},
+		});
+		expect(context.requests[0].request.body).toMatchObject({
+			weight_kg: 500,
+			volume_cbm: 3,
+			shipment_date: '2026-12-05',
+			rate_mode: 'live',
+		});
+	});
+
+	test('an answer whose data is a list is returned whole', async () => {
+		const answer = { data: [{ id: 'a' }], total: 1 };
+		const { items } = await run({
+			params: { resource: 'container', operation: 'get', identifier: 'MSCU1234567' },
+			respond: () => answer,
+		});
+		expect(items[0].json).toEqual(answer);
+	});
+
+	test('each output item points back to its own input item', async () => {
+		const context = fakeContext({ params: { resource: 'container', operation: 'get', identifier: 'MSCU1234567' } });
+		context.getInputData = () => [{ json: {} }, { json: {} }];
+		const [items] = await new Navo().execute.call(context as unknown as IExecuteFunctions);
+		expect(items.map((item) => item.pairedItem)).toEqual([{ item: 0 }, { item: 1 }]);
+	});
+});

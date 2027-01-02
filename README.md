@@ -75,3 +75,7 @@ npm test        # needs Bun
 NAVO_API_KEY=tmcp_... NAVO_TRACKING_URL=https://<tracking-api-host>/v1 NAVO_TEST_CONTAINER=<container-number> npm run test:live   # live check; skipped unless all three variables are set
 npm run dev     # starts n8n on http://localhost:5678 with these nodes
 ```
+
+## Checks that check the checks
+
+Every pull request runs `node .github/checks/checks.mjs change`: no new untyped code, no temporary code without an `expires:` date, no dead path in a document. Run it before you push. How to pass, and how to add a planted bug: `.github/checks/README.md`.

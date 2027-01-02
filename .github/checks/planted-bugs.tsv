@@ -1,0 +1,22 @@
+# Bugs that a test must catch. Rules: README.md. Columns, separated by tabs:
+# id	file	old (one trimmed line, once in the file)	new	test
+requests-1	nodes/Navo/shared/requests.ts	return number > 0 ? number : undefined;	return number >= 0 ? number : undefined;	test/navo.node.test.mts
+requests-2	nodes/Navo/shared/requests.ts	if (!value) throw new MissingValueError(`${label} is empty. Enter a value or check the expression.`);	if (value === undefined) throw new MissingValueError(`${label} is empty. Enter a value or check the expression.`);	test/navo.node.test.mts
+requests-3	nodes/Navo/shared/requests.ts	return String(value ?? '').trim();	return String(value ?? '');	test/navo.node.test.mts
+requests-4	nodes/Navo/shared/requests.ts	const identifier = encodeURIComponent(required(getParam, 'identifier', 'Number').toUpperCase());	const identifier = String(required(getParam, 'identifier', 'Number').toUpperCase());	test/navo.node.test.mts
+requests-5	nodes/Navo/shared/requests.ts	from: trimmed(options.from).slice(0, 10),	from: trimmed(options.from),	test/navo.node.test.mts
+requests-6	nodes/Navo/shared/requests.ts	shipment_date: trimmed(options.shipmentDate).slice(0, 10),	shipment_date: trimmed(options.shipmentDate),	test/navo.node.test.mts
+requests-7	nodes/Navo/shared/requests.ts	weight_kg: positive(options.weightKg),	weight_kg: positive(options.volumeCbm),	test/navo.node.test.mts
+requests-8	nodes/Navo/shared/requests.ts	rate_mode: options.rateMode,	rate_mode: undefined,	test/navo.node.test.mts
+transport-1	nodes/Navo/shared/transport.ts	return baseUrl.replace(/\/+$/, '') + path;	return baseUrl + path;	test/navo.node.test.mts
+transport-2	nodes/Navo/shared/transport.ts	if (data && typeof data === 'object' && !Array.isArray(data)) return data as IDataObject;	if (data && typeof data === 'object') return data as IDataObject;	test/navo.node.test.mts
+navo-1	nodes/Navo/Navo.node.ts	if (!this.continueOnFail()) throw nodeError;	if (this.continueOnFail()) throw nodeError;	test/navo.node.test.mts
+navo-2	nodes/Navo/Navo.node.ts	returnData.push({ json, pairedItem: { item: itemIndex } });	returnData.push({ json, pairedItem: { item: 0 } });	test/navo.node.test.mts
+trigger-1	nodes/NavoTrigger/NavoTrigger.node.ts	return endpoint.url === this.getNodeWebhookUrl('default') && endpoint.active !== false;	return endpoint.url === this.getNodeWebhookUrl('default');	test/navo-trigger.node.test.mts
+trigger-2	nodes/NavoTrigger/NavoTrigger.node.ts	const message = httpStatus(error) === 409 ? WEBHOOK_LIMIT_MESSAGE : undefined;	const message = httpStatus(error) !== 409 ? WEBHOOK_LIMIT_MESSAGE : undefined;	test/navo-trigger.node.test.mts
+trigger-3	nodes/NavoTrigger/NavoTrigger.node.ts	delete staticData.secret;	return;	test/navo-trigger.node.test.mts
+trigger-4	nodes/NavoTrigger/NavoTrigger.node.ts	if (body.type === 'ping') return { webhookResponse: 'ok' };	if (body.type !== 'ping') return { webhookResponse: 'ok' };	test/navo-trigger.node.test.mts
+trigger-5	nodes/NavoTrigger/NavoTrigger.node.ts	return err.response?.status ?? err.statusCode ?? (err.httpCode ? Number(err.httpCode) : undefined);	return err.response?.status;	test/navo-trigger.node.test.mts
+signature-1	nodes/NavoTrigger/signature.ts	if (typeof header !== 'string' || !header.startsWith('sha256=') || !secret) return false;	if (typeof header !== 'string' || !header.startsWith('sha256=')) return false;	test/navo-trigger.node.test.mts
+signature-2	nodes/NavoTrigger/signature.ts	const received = header.slice('sha256='.length).toLowerCase();	const received = header.slice('sha256='.length);	test/navo-trigger.node.test.mts
+signature-3	nodes/NavoTrigger/signature.ts	return given.length === wanted.length && timingSafeEqual(given, wanted);	return given.length === wanted.length;	test/navo-trigger.node.test.mts
